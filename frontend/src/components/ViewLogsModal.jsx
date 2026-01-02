@@ -4,9 +4,9 @@ import { LOG_ACTIONS } from '../utils/logActions';
 import './ViewLogsModal.css';
 
 const ViewLogsModal = ({ user, onClose }) => {
-  if (!user) return null;
-
   const events = useMemo(() => {
+    if (!user) return [];
+    
     const allEvents = [];
     const submissionTime = new Date(user.submittedAt);
     
