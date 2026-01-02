@@ -1,52 +1,41 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import React, { useState } from 'react';
+import UserDetailsView from './pages/UserDetailsView';
+import VendorDealingDetailsView from './pages/VendorDealingDetailsView';
+import './styles/dashboard.css';
 
 function App() {
+  const [activeTab, setActiveTab] = useState('user-details');
+
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className="dashboard-container">
+      <header className="header">
+        <h1>
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L8.354 1.146zM12 14V9.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5V14H3V7.207l5-5 5 5V14h-4z"/>
+          </svg>
+          Personalized Treks - Admin Panel
+        </h1>
+      </header>
+      <main>
+        <div className="tabs">
+          <button 
+            className={`tab-button ${activeTab === 'user-details' ? 'active' : ''}`} 
+            onClick={() => setActiveTab('user-details')}
+          >
+            User Details
+          </button>
+          <button 
+            className={`tab-button ${activeTab === 'vendor-dealing-details' ? 'active' : ''}`} 
+            onClick={() => setActiveTab('vendor-dealing-details')}
+          >
+            Vendor Dealing Details
+          </button>
+        </div>
+        <div className="tab-content" style={{ paddingTop: '24px' }}>
+          {activeTab === 'user-details' && <UserDetailsView />}
+          {activeTab === 'vendor-dealing-details' && <VendorDealingDetailsView />}
+        </div>
+      </main>
     </div>
   );
 }
