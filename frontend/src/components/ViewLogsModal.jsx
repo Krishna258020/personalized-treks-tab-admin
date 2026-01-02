@@ -39,6 +39,8 @@ const ViewLogsModal = ({ user, onClose }) => {
     
     return allEvents.sort((a,b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
   }, [user]);
+
+  if (!user) return null;
   
   return (
     <div className="modal-overlay" onClick={onClose}>
